@@ -1,0 +1,50 @@
+filters:
+  and:
+    - file.inFolder("02_卡片盒")
+properties:
+  file.name:
+    displayName: 卡片
+  note.領域:
+    displayName: 領域
+  note.重要度:
+    displayName: 重要度
+  note.狀態:
+    displayName: 狀態
+  note.日期:
+    displayName: 日期
+views:
+  - type: table
+    name: 全部卡片
+    order:
+      - file.name
+      - note.領域
+      - note.重要度
+      - note.狀態
+      - note.日期
+  - type: cards
+    name: 卡片牆
+    order:
+      - file.name
+      - note.領域
+      - note.重要度
+  - type: kanban
+    name: 狀態看板
+    groupBy:
+      property: note.狀態
+      direction: ASC
+    groupOrder:
+      - 新卡
+      - 已讀
+      - 已用
+    order:
+      - file.name
+      - note.領域
+  - type: table
+    name: 按領域
+    groupBy:
+      property: note.領域
+      direction: ASC
+    order:
+      - file.name
+      - note.重要度
+      - note.狀態

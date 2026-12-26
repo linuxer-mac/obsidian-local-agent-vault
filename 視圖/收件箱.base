@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("00_收件箱")
+views:
+  - type: table
+    name: 待整理
+    filters:
+      and:
+        - note.狀態 != "已拆卡"
+    order:
+      - file.name
+      - file.mtime
+  - type: table
+    name: 全部原件
+    order:
+      - file.name
+      - 領域
+      - 來源
+      - 狀態

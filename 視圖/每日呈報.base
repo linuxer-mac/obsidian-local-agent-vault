@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.inFolder("01_每日呈報")
+views:
+  - type: table
+    name: 早餐與整理記錄
+    order:
+      - file.name
+      - file.mtime
