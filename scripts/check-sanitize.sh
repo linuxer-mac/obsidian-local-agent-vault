@@ -6,12 +6,12 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # 絕對路徑（私人路徑）
-if grep -RnE '/home/[^/]+/|/Users/[^/]+/' --exclude-dir=.git --exclude='scripts/*' . >/dev/null 2>&1; then
+if grep -RnE '/home/[^/]+/|/Users/[^/]+/' --exclude-dir=.git --exclude-dir=scripts . >/dev/null 2>&1; then
   echo "FAIL: 發現絕對路徑"; fail=1
 fi
 
 # Email：只報告出現檔案（不輸出內容）
-if grep -RniE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' --exclude-dir=.git --exclude='scripts/*' . >/dev/null 2>&1; then
+if grep -RniE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' --exclude-dir=.git --exclude-dir=scripts . >/dev/null 2>&1; then
   echo "FAIL: 發現 email（只檢查，勿輸出內容）"; fail=1
 fi
 
