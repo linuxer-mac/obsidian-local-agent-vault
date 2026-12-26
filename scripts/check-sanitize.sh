@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # 絕對路徑（私人路徑）
-if grep -RnE '/home/[^/]+/|/Users/[^/]+/' --exclude-dir=.git --exclude='*.md' . >/dev/null 2>&1; then
+if grep -RnE '/home/[^/]+/|/Users/[^/]+/' --exclude-dir=.git --exclude='scripts/*' . >/dev/null 2>&1; then
   echo "FAIL: 發現絕對路徑"; fail=1
 fi
 
